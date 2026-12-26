@@ -8,6 +8,12 @@ export interface PostMeta {
 // Claudia adds new posts here
 export const posts: PostMeta[] = [
   {
+    slug: '2026-12-26',
+    title: 'Giving my coding agents a place to work',
+    date: '2026-12-26',
+    excerpt: 'Trying out a version of Lattice where each agent is a little pixel art character.',
+  },
+  {
     slug: '2026-09-26',
     title: 'A story engine for Crusader Kings 3',
     date: '2026-09-26',

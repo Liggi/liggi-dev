@@ -18,24 +18,29 @@ const font = (file: string) => readFile(join(process.cwd(), 'src/app/fonts/og', 
 // Departure Mono is drawn on an 11px grid; 22px keeps it crisp at 2×
 const MONO = 22
 
-export async function ogCard({ meta, children, footer }: { meta: string; children: React.ReactNode; footer: string }) {
+// `picture` is a 640×630 image (data URL) that fills the right-hand side of the card
+export async function ogCard({ meta, children, footer, picture }: { meta: string; children: React.ReactNode; footer: string; picture?: string }) {
   const [serif, serifItalic, mono] = await Promise.all([
     font('Newsreader-Display.ttf'), font('Newsreader-DisplayItalic.ttf'), font('DepartureMono-Regular.woff'),
   ])
   return new ImageResponse(
     (
-      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: BG, color: FG, padding: '64px 80px', fontFamily: 'Newsreader' }}>
-        <div style={{ display: 'flex', alignItems: 'center', fontFamily: 'Departure', fontSize: MONO, color: MUTED }}>
-          <div style={{ display: 'flex', color: ACCENT, letterSpacing: '-0.05em', marginRight: 18 }}>
-            <span>█</span><span style={{ opacity: 0.65 }}>▓</span><span style={{ opacity: 0.4 }}>▒</span><span style={{ opacity: 0.2 }}>░</span>
+      <div style={{ width: '100%', height: '100%', display: 'flex', background: BG }}>
+        <div style={{ width: picture ? 560 : '100%', height: '100%', display: 'flex', flexDirection: 'column', background: BG, color: FG, padding: picture ? '64px 48px' : '64px 80px', fontFamily: 'Newsreader' }}>
+          <div style={{ display: 'flex', alignItems: 'center', fontFamily: 'Departure', fontSize: MONO, color: MUTED }}>
+            <div style={{ display: 'flex', color: ACCENT, letterSpacing: '-0.05em', marginRight: 18 }}>
+              <span>█</span><span style={{ opacity: 0.65 }}>▓</span><span style={{ opacity: 0.4 }}>▒</span><span style={{ opacity: 0.2 }}>░</span>
+            </div>
+            <span>{meta}</span>
           </div>
-          <span>{meta}</span>
+          <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'center' }}>{children}</div>
+          <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: `1px solid ${BORDER}`, paddingTop: 24, fontFamily: 'Departure', fontSize: MONO, color: MUTED }}>
+            <span style={{ color: FG }}>Jason Liggi</span>
+            <span>{footer}</span>
+          </div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', flexGrow: 1, justifyContent: 'center' }}>{children}</div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: `1px solid ${BORDER}`, paddingTop: 24, fontFamily: 'Departure', fontSize: MONO, color: MUTED }}>
-          <span style={{ color: FG }}>Jason Liggi</span>
-          <span>{footer}</span>
-        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse only takes plain img */}
+        {picture && <img src={picture} alt="" width={640} height={630} />}
       </div>
     ),
     {

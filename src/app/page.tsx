@@ -5,6 +5,7 @@ import { SiteHeader, Ramp } from '@/components/SiteHeader'
 import { PixelReveal } from '@/components/PixelReveal'
 
 const featuredLine: Record<string, { quote: string; source: string; topics: string }> = {
+  '2026-12-26': { quote: 'I wanted it to feel a bit like dropping into the office and peeking at what people are up to.', source: 'from the post', topics: 'lattice · pixel art' },
   '2026-09-26': { quote: 'Nobody wrote the Maccus story. It was sitting in the save.', source: 'from the post', topics: 'crusader kings 3 · llms' },
   '2025-12-29': { quote: 'The unwounded man has no saga', source: 'a motto from the post', topics: 'crusader kings 3 · llms' },
 }
