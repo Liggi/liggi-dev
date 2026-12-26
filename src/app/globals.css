@@ -86,3 +86,35 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ramp span, .pixel-word { animation: none; }
 }
+
+/* A name standing over its place in the picture */
+.place {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 7px 11px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-departure), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: color .15s, transform .15s;
+}
+.place::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 3px);
+  top: 100%;
+  width: 6px;
+  height: 3px;
+  background: var(--background);
+}
+.place:hover, .place:focus-visible { color: var(--accent); transform: translate(-50%, calc(-100% - 3px)); }
+
+
+/* Words that stand on the picture need more light than words on the page */
+.over-art { --muted: #ece5d8; --accent: #ffdc94; }
+
+/* .night is set on the page before it is drawn (lib/night.ts) */
+.at-night, .night .at-dusk { display: none; }
+.night .at-night { display: block; }

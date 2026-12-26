@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## The fjord
+
+The picture is painted in code. `src/landscape/fjord.ts` is the scene; `src/landscape/art` and `strip.ts` are the brushes, light and weather from [Lattice](https://github.com/Liggi/lattice-app) (Apache-2.0), changed for this site. Each post has a place in it, set in `src/lib/places.ts`. After changing the scene, save its stills again with `scripts/make-fjord-stills.mjs`.

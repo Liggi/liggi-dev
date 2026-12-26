@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Landscape } from '@/components/Landscape'
 import { SiteHeader } from '@/components/SiteHeader'
 
 const description = 'i work at talktoash.com, building AIs that help people with their mental wellbeing. for fun, i make LLMs generate narrative content, mostly for paradox games.'
@@ -17,7 +18,9 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[var(--background)]">
       <SiteHeader />
-      <main className="mx-auto max-w-[1120px] px-5 pb-16 pt-16 md:px-10 md:pt-28">
+      {/* by the fire */}
+      <Landscape hour="dusk" fade crop={{ x: 160, y: 162, w: 240, h: 72 }} className="relative mt-6 h-[220px] md:h-[max(300px,24.44vw)]" />
+      <main className="mx-auto max-w-[1120px] px-5 pb-16 pt-10 md:px-10 md:pt-12">
         <section className="md:grid md:grid-cols-[88px_1fr] md:gap-10">
           <div className="mono mb-3 pt-1 text-[var(--accent)] md:mb-0">01 about</div>
           <div className="max-w-[620px] space-y-5 text-[19px] leading-[1.6] text-[var(--muted)]">

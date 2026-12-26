@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Newsreader } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/react";
+import { nightScript } from "@/lib/night";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -44,7 +45,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: nightScript }} />
+      </head>
       <body className={`${newsreader.variable} ${departure.variable} antialiased`}>
         {children}
         <Analytics />

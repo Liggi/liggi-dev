@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import { PostBanner } from '@/components/PostBanner'
 import { Ramp } from '@/components/SiteHeader'
 import {
   Section, P, Label, Note, Group, Groups, Motto, Mottos, NativeMotto, Insight, Diagram, Bullets, Steps, Stat,
@@ -248,8 +249,10 @@ const link = 'text-[var(--accent)] underline decoration-1 underline-offset-[3px]
 
 export default function Post() {
   return (
+    <>
+    <PostBanner slug="2025-12-29" />
     <main className="mx-auto max-w-[1120px] overflow-x-hidden px-5 md:px-10">
-      <header className="pb-12 pt-14 md:grid md:grid-cols-[200px_1fr] md:gap-16 md:pb-16 md:pt-24">
+      <header className="pb-12 pt-10 md:grid md:grid-cols-[200px_1fr] md:gap-16 md:pb-16 md:pt-12">
         <div className="mono mb-5 flex gap-4 text-[var(--muted)] md:mb-0 md:flex-col md:gap-1 md:pt-3">
           <Link href="/" className="text-[var(--accent)] hover:text-[var(--foreground)]">← 001</Link>
           <span>29 dec 2025</span>
@@ -597,5 +600,6 @@ export default function Post() {
         <span className="flex items-center gap-3"><Ramp /> end of file</span>
       </footer>
     </main>
+    </>
   )
 }
